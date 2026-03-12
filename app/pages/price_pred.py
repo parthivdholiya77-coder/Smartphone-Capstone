@@ -3,10 +3,13 @@ import numpy as np
 import pandas as pd
 import pickle
 from feature_engineering import FeatureEngineer
+from pathlib import Path
 
 # load model
-with open('../../model/pipe.pkl', 'rb') as f:
-    model = pickle.load(f)
+model_path = Path(__file__).resolve().parents[2] / "model" / "pipe.pkl"
+
+with open(model_path, "rb") as f:
+    pipe = pickle.load(f)
 
 st.title("Smartphone Price Predictor")
 
