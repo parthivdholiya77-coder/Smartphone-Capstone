@@ -102,7 +102,7 @@ input_data = pd.DataFrame({
 
 if st.button("Predict Price"):
 
-    prediction = model.predict(input_data)[0]
+    prediction = pipe.predict(input_data)[0]
 
     # reverse log transform
     prediction = np.exp(prediction)
